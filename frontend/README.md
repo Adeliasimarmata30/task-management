@@ -1,5 +1,5 @@
 # Frontend
 
-Aplikasi web (Next.js + TypeScript) untuk Simple Task Management App with AI Chatbot.
+Next.js + TypeScript + Tailwind. Satu halaman (`app/page.tsx`) berisi login/daftar, daftar task, dan AI chatbot; pemanggilan API ada di `lib/api.ts`.
 
-Kode frontend akan ditambahkan pada tahap pengembangan berikutnya. Lihat [README utama](../README.md) untuk cara menjalankan.
+Cara menjalankan: lihat [README utama](../README.md).
