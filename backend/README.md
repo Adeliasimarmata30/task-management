@@ -1,5 +1,10 @@
 # Backend
 
-API (Python) untuk Simple Task Management App with AI Chatbot: manajemen task, autentikasi JWT, koneksi database, dan integrasi Google Gemini.
+FastAPI + SQLAlchemy + JWT + Google Gemini.
 
-Kode backend akan ditambahkan pada tahap pengembangan berikutnya. Lihat [README utama](../README.md) untuk cara menjalankan.
+- `app/main.py` — endpoint API
+- `app/auth.py` — hash password & JWT
+- `app/database.py` — koneksi DB & model
+- `app/chatbot.py` — integrasi Gemini
+
+Cara menjalankan: lihat [README utama](../README.md).

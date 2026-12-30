@@ -3,11 +3,11 @@
 Aplikasi manajemen tugas sederhana dengan asisten AI chatbot berbasis Google Gemini.
 
 - **Frontend:** Next.js + TypeScript
-- **Backend:** Python
-- **Database:** PostgreSQL (dapat disesuaikan)
+- **Backend:** Python (FastAPI)
+- **Database:** SQLite (default) atau PostgreSQL, lewat SQLAlchemy
 - **AI:** Google Gemini API
 
-> Status: struktur awal proyek. Fitur akan ditambahkan secara bertahap.
+Fitur: daftar/login (JWT), tambah/centang/hapus task, dan chatbot yang mengetahui daftar task pengguna.
 
 ## Struktur Folder
 
@@ -15,7 +15,9 @@ Aplikasi manajemen tugas sederhana dengan asisten AI chatbot berbasis Google Gem
 task-management-ai-chatbot/
 ├── frontend/          # Aplikasi web Next.js
 │   └── .env.example
-├── backend/           # API Python
+├── backend/           # API Python (FastAPI)
+│   ├── app/           # main.py, auth.py, database.py, chatbot.py
+│   ├── requirements.txt
 │   └── .env.example
 ├── docs/              # Dokumentasi proyek
 ├── .gitignore
@@ -27,7 +29,7 @@ task-management-ai-chatbot/
 - [Git](https://git-scm.com/)
 - [Node.js](https://nodejs.org/) 20 atau lebih baru
 - [Python](https://www.python.org/) 3.11 atau lebih baru
-- [PostgreSQL](https://www.postgresql.org/) 15 atau lebih baru
+- [PostgreSQL](https://www.postgresql.org/) (opsional, default memakai SQLite)
 - API key Google Gemini dari [Google AI Studio](https://aistudio.google.com/app/apikey)
 
 ## 1. Clone Repository
@@ -64,6 +66,8 @@ Copy-Item frontend\.env.example frontend\.env.local
 
 ## 3. Koneksi Database
 
+Secara default backend memakai SQLite (`backend/app.db`, dibuat otomatis). Untuk PostgreSQL:
+
 1. Pastikan PostgreSQL berjalan.
 2. Buat database:
    ```sql
@@ -74,6 +78,8 @@ Copy-Item frontend\.env.example frontend\.env.local
    DATABASE_URL=postgresql://user:password@localhost:5432/task_manager
    ```
 
+Tabel dibuat otomatis saat backend pertama kali dijalankan.
+
 ## 4. Menjalankan Backend
 
 ```bash
@@ -82,9 +88,10 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-Perintah untuk menjalankan server akan dilengkapi setelah kode backend ditambahkan. Backend berjalan di `http://localhost:8000`.
+Backend berjalan di `http://localhost:8000`. Dokumentasi API interaktif ada di `http://localhost:8000/docs`.
 
 ## 5. Menjalankan Frontend
 
@@ -100,9 +107,23 @@ Buka `http://localhost:3000` di browser.
 
 1. Pastikan `GEMINI_API_KEY` sudah diisi di `backend/.env`.
 2. Jalankan backend dan frontend.
-3. Buka halaman chatbot di aplikasi, lalu ajukan pertanyaan atau perintah terkait task, misalnya meminta ringkasan task atau saran prioritas.
+3. Login, lalu ketik pertanyaan di kotak **AI Chatbot**, misalnya "Task mana yang harus saya kerjakan dulu?". Backend mengirim daftar task Anda beserta pertanyaan ke Gemini.
 
 API key Gemini hanya disimpan di backend dan tidak pernah dikirim ke browser.
+
+## Endpoint API
+
+| Method | Path | Keterangan |
+|---|---|---|
+| POST | `/auth/register` | Daftar, mengembalikan token |
+| POST | `/auth/login` | Login, mengembalikan token |
+| GET | `/tasks` | Daftar task milik user |
+| POST | `/tasks` | Tambah task |
+| PATCH | `/tasks/{id}` | Ubah judul / status selesai |
+| DELETE | `/tasks/{id}` | Hapus task |
+| POST | `/chat` | Tanya AI chatbot |
+
+Semua endpoint selain `/auth/*` butuh header `Authorization: Bearer <token>`.
 
 ## Keamanan
 
