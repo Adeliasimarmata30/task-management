@@ -1,8 +1,5 @@
 # Dokumentasi
 
-Folder ini berisi dokumentasi proyek, misalnya:
-
-- Arsitektur sistem
-- Skema database
-- Dokumentasi endpoint API
-- Panduan penggunaan AI chatbot
+- `postman_collection.json`: collection Postman seluruh endpoint beserta contoh request dan response
+- `erd.png`: Entity Relationship Diagram
+- `erd.dbml`: source ERD untuk dbdiagram.io
