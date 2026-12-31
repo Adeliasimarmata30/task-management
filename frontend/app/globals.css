@@ -1,17 +1,45 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --color-canvas: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-ink: #1c2433;
+  --color-muted: #5b6678;
+  --color-line: #e3e7ef;
+  --color-brand: #0e7c7b;
+  --color-brand-strong: #0a6463;
+  --color-brand-soft: #e3f2f1;
+  --color-todo: #475569;
+  --color-todo-soft: #eef1f5;
+  --color-progress: #8a5a06;
+  --color-progress-soft: #fdf1d6;
+  --color-done: #23704a;
+  --color-done-soft: #e2f3ea;
+  --color-danger: #b93434;
+  --color-danger-soft: #fbeaea;
+}
+
 body {
-  font-family: system-ui, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
 }
 
 @layer components {
   .input {
-    @apply w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200;
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink transition placeholder:text-muted/70 focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink;
   }
   .btn-primary {
-    @apply rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:outline-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-strong focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-secondary {
-    @apply rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-200 focus-visible:outline-none;
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-canvas focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none;
+  }
+  .icon-btn {
+    @apply inline-flex size-9 items-center justify-center rounded-lg text-muted transition hover:bg-canvas hover:text-ink focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none;
   }
 }

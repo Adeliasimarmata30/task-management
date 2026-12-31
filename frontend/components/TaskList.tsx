@@ -1,53 +1,64 @@
-import { STATUSES, Status, Task } from "@/lib/types";
-
-const STATUS_STYLE: Record<Status, string> = {
-  todo: "bg-gray-100 text-gray-700",
-  in_progress: "bg-amber-100 text-amber-800",
-  done: "bg-green-100 text-green-800",
-};
+import { CalendarIcon, PencilIcon, TrashIcon } from "./icons";
+import StatusSelect from "./StatusSelect";
+import { deadlineState, formatDate, initials } from "@/lib/format";
+import { Status, Task } from "@/lib/types";
 
 type Props = {
   tasks: Task[];
+  emptyText: string;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
   onStatusChange: (task: Task, status: Status) => void;
 };
 
-function formatDate(value: string | null) {
-  if (!value) return "-";
-  return new Date(`${value}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-}
+const DEADLINE_BADGE = {
+  overdue: { text: "Terlambat", style: "bg-danger-soft text-danger" },
+  today: { text: "Hari ini", style: "bg-progress-soft text-progress" },
+};
 
-export default function TaskList({ tasks, onEdit, onDelete, onStatusChange }: Props) {
+export default function TaskList({ tasks, emptyText, onEdit, onDelete, onStatusChange }: Props) {
   if (tasks.length === 0) {
-    return <p className="rounded-lg bg-white p-6 text-center text-gray-500 shadow">Belum ada task.</p>;
+    return <p className="rounded-2xl border border-dashed border-line bg-surface px-6 py-12 text-center text-sm text-muted">{emptyText}</p>;
   }
 
   return (
-    <ul className="space-y-3">
-      {tasks.map((task) => (
-        <li key={task.id} className="space-y-2 rounded-lg bg-white p-4 shadow">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <h3 className={`font-medium ${task.status === "done" ? "text-gray-400 line-through" : ""}`}>{task.title}</h3>
-            <select
-              aria-label={`Status ${task.title}`}
-              className={`rounded px-2 py-1 text-xs font-medium ${STATUS_STYLE[task.status]}`}
-              value={task.status}
-              onChange={(e) => onStatusChange(task, e.target.value as Status)}
-            >
-              {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-            </select>
-          </div>
-          {task.description && <p className="text-sm text-gray-600">{task.description}</p>}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-500">
-            <span>Deadline: {formatDate(task.deadline)} · Assignee: {task.assignee?.name ?? "-"}</span>
-            <span className="flex gap-3">
-              <button className="text-blue-600 hover:underline" onClick={() => onEdit(task)}>Edit</button>
-              <button className="text-red-600 hover:underline" onClick={() => onDelete(task)}>Hapus</button>
-            </span>
-          </div>
-        </li>
-      ))}
+    <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+      {tasks.map((task) => {
+        const state = deadlineState(task);
+        const done = task.status === "done";
+        return (
+          <li key={task.id} className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-start sm:gap-6">
+            <div className="min-w-0 flex-1">
+              <h3 className={`text-[15px] leading-snug font-semibold ${done ? "text-muted line-through decoration-muted/50" : "text-ink"}`}>{task.title}</h3>
+              {task.description && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{task.description}</p>}
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarIcon className="size-4 shrink-0" />
+                  {formatDate(task.deadline)}
+                  {state && <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${DEADLINE_BADGE[state].style}`}>{DEADLINE_BADGE[state].text}</span>}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  {task.assignee ? (
+                    <>
+                      <span className="inline-flex size-6 items-center justify-center rounded-full bg-brand-soft text-[11px] font-bold text-brand-strong">{initials(task.assignee.name)}</span>
+                      <span className="text-ink">{task.assignee.name}</span>
+                    </>
+                  ) : (
+                    <span>Belum ada assignee</span>
+                  )}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center justify-between gap-2 sm:flex-col sm:items-end">
+              <StatusSelect value={task.status} label={`Status ${task.title}`} onChange={(s) => onStatusChange(task, s)} />
+              <div className="flex gap-1">
+                <button className="icon-btn" aria-label={`Edit ${task.title}`} onClick={() => onEdit(task)}><PencilIcon /></button>
+                <button className="icon-btn hover:bg-danger-soft hover:text-danger" aria-label={`Hapus ${task.title}`} onClick={() => onDelete(task)}><TrashIcon /></button>
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }

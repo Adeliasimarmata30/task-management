@@ -1,15 +1,25 @@
 import { useSyncExternalStore } from "react";
 
-const KEY = "token";
-const EVENT = "token-change";
+const TOKEN_KEY = "token";
+const NAME_KEY = "userName";
+const EVENT = "auth-change";
 
 export function getToken() {
-  return typeof window === "undefined" ? null : localStorage.getItem(KEY);
+  return typeof window === "undefined" ? null : localStorage.getItem(TOKEN_KEY);
 }
 
-export function setToken(value: string | null) {
-  if (value) localStorage.setItem(KEY, value);
-  else localStorage.removeItem(KEY);
+function getName() {
+  return typeof window === "undefined" ? null : localStorage.getItem(NAME_KEY);
+}
+
+export function setSession(token: string | null, name?: string) {
+  if (token) {
+    localStorage.setItem(TOKEN_KEY, token);
+    if (name) localStorage.setItem(NAME_KEY, name);
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(NAME_KEY);
+  }
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -24,6 +34,10 @@ function subscribe(callback: () => void) {
 
 export function useToken() {
   return useSyncExternalStore(subscribe, getToken, () => null);
+}
+
+export function useUserName() {
+  return useSyncExternalStore(subscribe, getName, () => null);
 }
 
 const noopSubscribe = () => () => {};

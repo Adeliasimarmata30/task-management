@@ -1,4 +1,4 @@
-import { getToken, setToken } from "./auth";
+import { getToken, setSession } from "./auth";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -12,7 +12,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     },
   });
 
-  if (res.status === 401 && token) setToken(null);
+  if (res.status === 401 && token) setSession(null);
   if (res.status === 204) return undefined as T;
 
   const data = await res.json().catch(() => ({}));
