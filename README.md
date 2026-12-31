@@ -12,7 +12,7 @@ Fitur: daftar/login (JWT), tambah/centang/hapus task, dan chatbot yang mengetahu
 ## Struktur Folder
 
 ```
-task-management-ai-chatbot/
+task-management/
 ├── frontend/          # Aplikasi web Next.js
 │   └── .env.example
 ├── backend/           # API Python (FastAPI)
@@ -35,8 +35,8 @@ task-management-ai-chatbot/
 ## 1. Clone Repository
 
 ```bash
-git clone https://github.com/Adeliasimarmata30/task-management-ai-chatbot.git
-cd task-management-ai-chatbot
+git clone https://github.com/Adeliasimarmata30/task-management.git
+cd task-management
 ```
 
 ## 2. Konfigurasi Environment
