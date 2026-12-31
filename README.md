@@ -155,7 +155,7 @@ Source ERD ada di `docs/erd.dbml` dan bisa dibuka di https://dbdiagram.io.
 
 ### Cara kerja
 
-1. User mengetik pertanyaan di panel **AI Chatbot**, frontend mengirimnya ke `POST /chat`.
+1. User mengetik pertanyaan di panel **Asisten AI** di sisi kanan halaman task, frontend mengirimnya ke `POST /chat`.
 2. Backend mengambil seluruh task dari PostgreSQL beserta nama assignee.
 3. Data task diubah menjadi JSON (judul, deskripsi, status, deadline, assignee) dan dikirim ke Gemini bersama tanggal hari ini dan pertanyaan user.
 4. System prompt meminta Gemini menjawab hanya berdasarkan data tersebut. Status Done dianggap selesai, Todo dan In Progress dianggap belum selesai.
@@ -172,7 +172,7 @@ Karena tanggal hari ini ikut dikirim, chatbot bisa menjawab pertanyaan yang berk
 
 1. Isi `GEMINI_API_KEY` di `backend/.env`.
 2. Jalankan backend dan frontend, lalu login.
-3. Ketik pertanyaan atau klik salah satu contoh pertanyaan di panel chatbot.
+3. Ketik pertanyaan atau klik salah satu contoh pertanyaan di panel **Asisten AI**.
 
 Contoh pertanyaan:
 
