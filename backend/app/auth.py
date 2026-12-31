@@ -9,7 +9,8 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from .config import JWT_ALGORITHM, JWT_EXPIRE_MINUTES, JWT_SECRET
-from .database import User, get_db
+from .database import get_db
+from .models import User
 
 bearer = HTTPBearer()
 
